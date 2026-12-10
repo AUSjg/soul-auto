@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:paddingStart="@dimen/page_horizontal_padding"
+    android:paddingTop="16dp"
+    android:paddingEnd="@dimen/page_horizontal_padding"
+    android:paddingBottom="16dp"
+    android:textAppearance="@style/TextAppearance.SoulBot.Supporting"
+    android:textColor="?attr/colorOnSurface"
+    android:lineSpacingExtra="3dp" />

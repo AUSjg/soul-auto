@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:minHeight="64dp"
+    android:background="@android:color/transparent"
+    android:elevation="0dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    app:contentInsetStartWithNavigation="4dp"
+    app:navigationContentDescription="返回"
+    app:navigationIcon="@drawable/ic_arrow_back"
+    app:navigationIconTint="?attr/colorOnSurfaceVariant"
+    app:titleTextAppearance="@style/TextAppearance.SoulBot.ToolbarTitle"
+    app:titleTextColor="?attr/colorOnSurface" />
