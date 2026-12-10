@@ -26,9 +26,51 @@ class RelationshipSettingsActivity : BaseSettingsActivity() {
         loadPersona()
         loadNotifyChannels()
         renderContacts()
+        renderPhotoPool()
 
         findViewById<View>(R.id.btnSavePersona).setOnClickListener { savePersona() }
         findViewById<View>(R.id.btnSaveNotify).setOnClickListener { saveNotify() }
+        findViewById<View>(R.id.btnAddPhoto)?.setOnClickListener { pickPhoto() }
+    }
+
+    // ===== 照片池 =====
+
+    private val pickPhotoLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.GetContent()
+    ) { uri ->
+        uri?.let {
+            val photo = com.soulbot.app.data.PhotoExchangePool.get(this).importPhoto(it)
+            if (photo != null) { snack("已加入照片池"); renderPhotoPool() }
+            else snack("导入失败")
+        }
+    }
+
+    private fun pickPhoto() = pickPhotoLauncher.launch("image/*")
+
+    private fun renderPhotoPool() {
+        val container = findViewById<LinearLayout>(R.id.photoPoolContainer) ?: return
+        container.removeAllViews()
+        val pool = com.soulbot.app.data.PhotoExchangePool.get(this)
+        val photos = pool.poolPhotos()
+        if (photos.isEmpty()) {
+            container.addView(TextView(this).apply {
+                text = "照片池为空。加 2~4 张你的生活照（猫/户外/做饭场景最好），聊天中会自动轮换发送。"
+                textSize = 12f
+            })
+            return
+        }
+        for (p in photos) {
+            container.addView(TextView(this).apply {
+                text = "📷 ${p.caption.ifBlank{p.id}}  ·  已加入"
+                textSize = 13f
+                setPadding(0, 10, 0, 10)
+            })
+        }
+        container.addView(TextView(this).apply {
+            text = "共 ${photos.size} 张。自动发送功能下次更新开放。"
+            textSize = 11f
+            setPadding(0, 6, 0, 0)
+        })
     }
 
     // ===== 人设档案 =====
