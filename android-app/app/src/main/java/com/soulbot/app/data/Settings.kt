@@ -196,4 +196,12 @@ object Prefs {
 
     fun setContactMemoryExtractionEnabled(ctx: Context, enabled: Boolean) =
         setBoolean(ctx, "contact_memory_extraction_enabled", enabled)
+
+    // ===== 广场评论引流（融合模块） =====
+    fun getSquareCommentEnabled(ctx: Context) = getBoolean(ctx, "square_comment_enabled", true)
+    fun setSquareCommentEnabled(ctx: Context, enabled: Boolean) =
+        setBoolean(ctx, "square_comment_enabled", enabled)
+    fun getSquareCommentMaxPerRound(ctx: Context) = getInt(ctx, "square_comment_max_per_round", 3)
+    fun setSquareCommentMaxPerRound(ctx: Context, v: Int) =
+        setInt(ctx, "square_comment_max_per_round", v)
 }
