@@ -764,6 +764,9 @@ class SoulBotService : AccessibilityService() {
         greetDb: GreetDatabase,
     ): Boolean = squareWorkflow.browseOnce(seenDm, attemptedDmProfiles, greetDb)
 
+    internal fun squareCommentRound(maxPerRound: Int): Int =
+        workflowHostFactory.squareCommentWorkflow.runCommentRound(maxPerRound)
+
     // ===== 主循环 =====
 
     private fun runLoop() {
