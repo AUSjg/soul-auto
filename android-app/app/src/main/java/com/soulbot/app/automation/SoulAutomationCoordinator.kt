@@ -126,6 +126,14 @@ internal class SoulAutomationCoordinator(
                 }
                 if (sent) lastDm = System.currentTimeMillis()
             }
+            // 融合：私聊完没发出时，再走广场评论引流（多一个流量入口）
+            if (!sent && host.isRunning && Prefs.getSquareCommentEnabled(context)) {
+                host.setNextStep("尝试广场评论引流")
+                val commented = host.squareCommentRound(
+                    maxPerRound = Prefs.getSquareCommentMaxPerRound(context)
+                )
+                if (commented > 0) lastDm = System.currentTimeMillis()
+            }
             if (!sent && host.isRunning) {
                 // Inbox entry is queue/badge-cycle driven by the main loop. A failed
                 // square round must not re-open the inbox just because the global badge
