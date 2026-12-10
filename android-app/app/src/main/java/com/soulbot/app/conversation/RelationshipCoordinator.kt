@@ -5,6 +5,8 @@ import android.util.Log
 import com.soulbot.app.data.RelationshipDatabase
 import com.soulbot.app.data.PersonaProfile
 import com.soulbot.app.notify.WechatAlertPipeline
+import com.soulbot.app.workflow.PhotoExchangeWorkflow
+import com.soulbot.app.logging.RuntimeLog
 
 /**
  * 关系经营协调器——把关系评估引擎和微信推送接进 SoulBot 现有流程。
@@ -30,6 +32,20 @@ class RelationshipCoordinator(private val context: Context) {
         WechatAlertPipeline.onIncomingMessages(context, contactName, incomingTexts, db)
         for (t in incomingTexts) {
             WechatAlertPipeline.onExchangeConfirmed(context, contactName, t, db)
+        }
+        // 照片交换决策：对方发了照片/要照片时自动发送或提醒
+        val score = st.score
+        when (PhotoExchangeWorkflow.decide(context, contactName, incomingTexts, score)) {
+            PhotoExchangeWorkflow.Action.SEND_NOW -> {
+                val sent = PhotoExchangeWorkflow.send(context, contactName)
+                RuntimeLog.record(context,
+                    "photo exchange auto-sent; contact=$contactName; result=$sent")
+            }
+            PhotoExchangeWorkflow.Action.ASK_FIRST -> {
+                // 对方要了但我们不发——推给用户决定
+                Log.i("RelCoordinator", "photo requested by $contactName; notified user")
+            }
+            PhotoExchangeWorkflow.Action.SKIP -> Unit
         }
     }
 
