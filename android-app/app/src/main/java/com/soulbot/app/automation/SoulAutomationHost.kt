@@ -30,6 +30,8 @@ internal interface SoulAutomationHost {
     fun isOnSquare(): Boolean
     fun gotoSquare(): Boolean
     fun browseSquareOnce(seenDm: MutableSet<String>, attemptedDmProfiles: MutableSet<String>, greetDb: GreetDatabase): Boolean
+    /** 广场评论引流：刷广场在动态下留评论，把人钓回私聊。返回评论条数。 */
+    fun squareCommentRound(maxPerRound: Int): Int
     fun scanConversationPage(): List<ConversationListEntry>
     fun scrollConversationPageDown(): Boolean
     fun displayedConversationName(): String
