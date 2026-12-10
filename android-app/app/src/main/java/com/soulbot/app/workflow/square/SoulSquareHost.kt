@@ -60,4 +60,8 @@ internal interface SoulSquareHost : SoulWorkflowHost {
         scene: ReplyScene = opening?.scene ?: ReplyScene.CHAT,
     )
     fun recordHistory(contactName: String, context: String, reply: String)
+
+    // ===== 广场评论引流扩展（融合模块） =====
+    /** 在无障碍节点里输入文本（复用私聊输入管线）。 */
+    fun setTextInNode(node: AccessibilityNodeInfo, text: String): Boolean
 }
