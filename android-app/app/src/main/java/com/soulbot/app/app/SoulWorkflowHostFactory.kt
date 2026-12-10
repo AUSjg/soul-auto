@@ -28,6 +28,7 @@ import com.soulbot.app.workflow.qiyu.SoulQiyuHost
 import com.soulbot.app.workflow.qiyu.SoulQiyuWorkflow
 import com.soulbot.app.workflow.square.SoulSquareHost
 import com.soulbot.app.workflow.square.SoulSquareWorkflow
+import com.soulbot.app.workflow.square.SquareCommentWorkflow
 
 internal class SoulWorkflowHostFactory(private val service: SoulBotService) {
     val automationHost: SoulAutomationHost by lazy(LazyThreadSafetyMode.NONE) {
@@ -54,6 +55,8 @@ internal class SoulWorkflowHostFactory(private val service: SoulBotService) {
                 override fun gotoSquare(): Boolean = service.gotoSquare()
                 override fun browseSquareOnce(seenDm: MutableSet<String>, attemptedDmProfiles: MutableSet<String>, greetDb: GreetDatabase): Boolean =
                     service.browseSquareOnce(seenDm, attemptedDmProfiles, greetDb)
+                override fun squareCommentRound(maxPerRound: Int): Int =
+                    service.squareCommentRound(maxPerRound)
                 override fun scanConversationPage(): List<ConversationListEntry> = service.scanConversationPage()
                 override fun scrollConversationPageDown(): Boolean = service.scrollConversationPageDown()
                 override fun displayedConversationName(): String = service.displayedConversationName()
@@ -245,8 +248,8 @@ internal class SoulWorkflowHostFactory(private val service: SoulBotService) {
             })
         }
 
-    val squareWorkflow: SoulSquareWorkflow by lazy(LazyThreadSafetyMode.NONE) {
-            SoulSquareWorkflow(object : SoulSquareHost {
+    private val squareHostInstance: SoulSquareHost by lazy(LazyThreadSafetyMode.NONE) {
+            object : SoulSquareHost {
                 override val context: android.content.Context get() = service.applicationContext
                 override val isRunning: Boolean get() = SoulBotService.running
                 override fun setStatusText(text: String) { SoulBotService.statusText = text }
@@ -300,7 +303,17 @@ internal class SoulWorkflowHostFactory(private val service: SoulBotService) {
                 override fun recordHistory(contactName: String, context: String, reply: String) {
                     service.historyDb?.record(contactName, context, reply)
                 }
-            })
+                override fun setTextInNode(node: AccessibilityNodeInfo, text: String): Boolean =
+                    service.setText(node, text)
+            }
+        }
+
+    val squareWorkflow: SoulSquareWorkflow by lazy(LazyThreadSafetyMode.NONE) {
+            SoulSquareWorkflow(squareHostInstance)
+        }
+
+    val squareCommentWorkflow: SquareCommentWorkflow by lazy(LazyThreadSafetyMode.NONE) {
+            SquareCommentWorkflow(squareHostInstance)
         }
 
     val qiyuWorkflow: SoulQiyuWorkflow by lazy(LazyThreadSafetyMode.NONE) {
