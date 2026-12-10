@@ -82,7 +82,7 @@ internal class SquareCommentWorkflow(private val host: SoulSquareHost) {
             // 提取作者名（卡片内通常有昵称节点；拿不到就用正文哈希做 key）
             val author = host.descendantsById(card, "cn.soulapp.android:id/name")
                 .asSequence().map(host::textOf).firstOrNull(String::isNotBlank)
-                .orElse("")
+                ?: ""
 
             // 评论入口：评论图标/评论区（不同版本 id 可能不同，兜底找 text 为「评论」的节点）
             val commentEntry = findCommentEntry(card)
